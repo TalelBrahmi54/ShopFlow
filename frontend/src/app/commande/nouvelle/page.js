@@ -91,33 +91,42 @@ export default function NouvelleCommandePage() {
     const isAdresseValid = () =>
         adresse.prenom && adresse.nom && adresse.rue && adresse.ville && adresse.codePostal && adresse.telephone;
 
-    const handleSubmitOrder = async () => {
-        setSubmitting(true);
-        try {
-            const adresseStr = `${adresse.prenom} ${adresse.nom}, ${adresse.rue}, ${adresse.codePostal} ${adresse.ville}, ${adresse.pays} — Tél: ${adresse.telephone}`;
-            
-            // Si nouvelle adresse, on peut optionnellement la sauvegarder en base ici
-            if (!useSavedAddress) {
-                await api.post('/api/users/me/addresses', {
-                    ...adresse,
-                    principal: savedAddresses.length === 0
-                });
-            }
+   const handleSubmitOrder = async () => {
+    setSubmitting(true);
 
-            const res = await api.post('/api/orders', {
-                adresseLivraison: adresseStr,
-                couponCode: panier?.couponCode || null,
+    try {
+        let addressId = selectedAddressId ? Number(selectedAddressId) : null;
+
+        if (!useSavedAddress) {
+            const addressRes = await api.post('/api/users/me/addresses', {
+                ...adresse,
+                principal: savedAddresses.length === 0,
             });
-            setOrderResult(res.data);
-            setStep(2);
-            toast.success('Commande passée avec succès !');
-        } catch (err) {
-            toast.error(err.response?.data?.message || 'Erreur lors de la commande');
-        } finally {
-            setSubmitting(false);
-        }
-    };
 
+            addressId = addressRes.data.id;
+        }
+
+        if (!addressId) {
+            toast.error('Adresse de livraison obligatoire');
+            return;
+        }
+
+        const res = await api.post('/api/orders', {
+            addressId,
+            couponCode: panier?.couponCode || null,
+        });
+
+        console.log('ORDER RESPONSE:', res.data);
+        setOrderResult(res.data);
+        setStep(2);
+        toast.success('Commande passée avec succès !');
+    } catch (err) {
+        console.error('ORDER ERROR:', err.response?.status, err.response?.data);
+        toast.error(err.response?.data?.message || 'Erreur lors de la commande');
+    } finally {
+        setSubmitting(false);
+    }
+};
     if (loading) return (
         <div className="min-h-screen bg-gray-50">
             <Navbar />

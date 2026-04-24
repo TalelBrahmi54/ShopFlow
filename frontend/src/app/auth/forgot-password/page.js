@@ -4,11 +4,13 @@ import { useState } from 'react';
 import api from '@/services/api';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
 
 export default function ForgotPasswordPage() {
     const [email, setEmail] = useState('');
     const [loading, setLoading] = useState(false);
     const [sent, setSent] = useState(false);
+    const router = useRouter();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -17,6 +19,7 @@ export default function ForgotPasswordPage() {
             await api.post('/api/auth/forgot-password', { email });
             setSent(true);
             toast.success('Email envoyé (consultez la console du backend)');
+            router.push('/auth/reset-password');
         } catch (err) {
             toast.error(err.response?.data?.message || 'Erreur');
         } finally {

@@ -43,26 +43,32 @@ export default function ProductPage() {
             console.error(err);
         }
     };
+    const isSeller = user?.role === 'SELLER';
+ const handleAddToCart = async () => {
+    if (isSeller) {
+        toast.error('Les vendeurs ne peuvent pas ajouter au panier');
+        return;
+    }
 
-    const handleAddToCart = async () => {
-        if (!user) {
-            toast.error('Connectez-vous pour ajouter au panier');
-            return;
-        }
-        setAddingToCart(true);
-        try {
-            await api.post('/api/cart/items', {
-                productId: product.id,
-                variantId: selectedVariant?.id || null,
-                quantite,
-            });
-            toast.success('Ajouté au panier !');
-        } catch (err) {
-            toast.error(err.response?.data?.message || 'Erreur');
-        } finally {
-            setAddingToCart(false);
-        }
-    };
+    if (!user) {
+        toast.error('Connectez-vous pour ajouter au panier');
+        return;
+    }
+
+    setAddingToCart(true);
+    try {
+        await api.post('/api/cart/items', {
+            productId: product.id,
+            variantId: selectedVariant?.id || null,
+            quantite,
+        });
+        toast.success('Ajouté au panier !');
+    } catch (err) {
+        toast.error(err.response?.data?.message || 'Erreur');
+    } finally {
+        setAddingToCart(false);
+    }
+};
 
     if (loading) {
         return (

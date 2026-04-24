@@ -43,7 +43,7 @@ export default function AdminPage() {
 
     const handleToggleUser = async (userId, currentState) => {
         try {
-            await api.patch(`/api/users/${userId}/toggle`);
+            await api.put(`/api/users/${userId}/toggle`);
             toast.success(currentState ? 'Utilisateur désactivé' : 'Utilisateur activé');
             fetchAll();
         } catch (err) { toast.error(err.response?.data?.message || 'Erreur'); }

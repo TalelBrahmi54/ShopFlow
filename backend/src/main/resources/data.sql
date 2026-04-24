@@ -1,10 +1,10 @@
 -- ADMIN (mot de passe : password123)
 INSERT INTO users (email, mot_de_passe, prenom, nom, role, actif, date_creation)
-VALUES ('admin@shopflow.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'Admin', 'ShopFlow', 'ADMIN', true, NOW());
+VALUES ('admin@shopflow.com', '$2a$10$UXJL6CWSqBfQQuK4DkFx4uW6aJoV5uuMZHJ3S.zFYhm1r/bZpEFOKs', 'Admin', 'ShopFlow', 'ADMIN', true, NOW());
 
 -- SELLER (mot de passe : password123)
 INSERT INTO users (email, mot_de_passe, prenom, nom, role, actif, date_creation)
-VALUES ('seller@shopflow.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'Jean', 'Vendeur', 'SELLER', true, NOW());
+VALUES ('seller@shopflow.com', '$2a$10$UXJL6CWSqBfQQuK4DkFx4uW6aJoV5uuMZHJ3S.zFYhm1r/bZpEFOKs', 'Jean', 'Vendeur', 'SELLER', true, NOW());
 
 -- CUSTOMER (mot de passe : password123)
 INSERT INTO users (email, mot_de_passe, prenom, nom, role, actif, date_creation)

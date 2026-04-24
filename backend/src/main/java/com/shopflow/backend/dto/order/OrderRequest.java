@@ -8,4 +8,6 @@ public class OrderRequest {
 
     @NotNull(message = "Adresse de livraison obligatoire")
     private Long addressId;
+
+    private String couponCode;
 }
